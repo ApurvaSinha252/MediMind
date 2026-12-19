@@ -197,3 +197,29 @@
 .medicine-card button:hover {
   background: #3C5142;
 }
+
+.medicine-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.medicine-form input {
+  padding: 12px;
+  border: 1px solid #D8E0D3;
+  border-radius: 8px;
+  background: #FAFAF6;
+  flex: 1;
+  min-width: 150px;
+  outline-color: #286F68;
+}
+
+.medicine-form button {
+  background: #286F68;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}

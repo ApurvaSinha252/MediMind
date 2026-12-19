@@ -31,6 +31,10 @@ function App() {
     }
   ])
 
+  const [name, setName] = useState("")
+  const [dosage, setDosage] = useState("")
+  const [time, setTime] = useState("")
+
   function markAsTaken(id) {
     setMedicines(
       medicines.map((medicine) =>
@@ -40,6 +44,29 @@ function App() {
       )
     )
   }
+
+  function addMedicine(e) {
+  e.preventDefault()
+
+  if (!name || !dosage || !time) {
+    alert("Please fill all fields")
+    return
+  }
+
+  const newMedicine = {
+    id: Date.now(),
+    name: name,
+    dosage: dosage,
+    time: time,
+    status: "Pending"
+  }
+
+  setMedicines([...medicines, newMedicine])
+
+  setName("")
+  setDosage("")
+  setTime("")
+}
 
   const total = medicines.length
 
@@ -86,6 +113,30 @@ function App() {
         <section className="medicines">
 
           <h2>Today's Medicines</h2>
+          <form onSubmit={addMedicine} className="medicine-form">
+            <input
+              type="text"
+              placeholder="Medicine name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+
+            <input
+              type="text"
+              placeholder="Dosage"
+              value={dosage}
+              onChange={(e) => setDosage(e.target.value)}
+            />
+
+            <input
+              type="text"
+              placeholder="Schedule (e.g. After breakfast)"
+              value={time}
+              onChange={(e) => setTime(e.target.value)}
+            />
+
+            <button type="submit">Add Medicine</button>
+          </form>
 
           {medicines.map((medicine) => (
             <MedicineCard
