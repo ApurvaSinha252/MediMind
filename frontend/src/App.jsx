@@ -1,16 +1,107 @@
-
+import { useState } from 'react'
 import './App.css'
 
-function App() {
-  return (
-    <div className="app">
-      <h1>MediMind</h1>
-      <p>Your personal medicine companion.</p>
+import Sidebar from './components/Sidebar'
+import StatCard from './components/StatCard'
+import MedicineCard from './components/MedicineCard'
 
-      <div className="welcome">
-        <h2>Welcome to MediMind!</h2>
-        <p>Manage your medicines and stay on schedule.</p>
-      </div>
+function App() {
+
+  const [medicines, setMedicines] = useState([
+    {
+      id: 1,
+      name: "Medicine A",
+      dosage: "As prescribed",
+      time: "After breakfast",
+      status: "Taken"
+    },
+    {
+      id: 2,
+      name: "Medicine B",
+      dosage: "As prescribed",
+      time: "After lunch",
+      status: "Pending"
+    },
+    {
+      id: 3,
+      name: "Medicine C",
+      dosage: "As prescribed",
+      time: "After dinner",
+      status: "Pending"
+    }
+  ])
+
+  function markAsTaken(id) {
+    setMedicines(
+      medicines.map((medicine) =>
+        medicine.id === id
+          ? { ...medicine, status: "Taken" }
+          : medicine
+      )
+    )
+  }
+
+  const total = medicines.length
+
+  const taken = medicines.filter(
+    (medicine) => medicine.status === "Taken"
+  ).length
+
+  const pending = total - taken
+
+  return (
+    <div className="dashboard">
+
+      <Sidebar />
+
+      <main className="main-content">
+
+        <header>
+          <h1>Good Morning!</h1>
+          <p>Here's your medication overview for today.</p>
+        </header>
+
+        <section className="stats">
+
+          <StatCard
+            title="Total Medicines"
+            value={total}
+            description="Scheduled today"
+          />
+
+          <StatCard
+            title="Taken"
+            value={taken}
+            description="Completed today"
+          />
+
+          <StatCard
+            title="Pending"
+            value={pending}
+            description="Still remaining"
+          />
+
+        </section>
+
+        <section className="medicines">
+
+          <h2>Today's Medicines</h2>
+
+          {medicines.map((medicine) => (
+            <MedicineCard
+              key={medicine.id}
+              name={medicine.name}
+              dosage={medicine.dosage}
+              time={medicine.time}
+              status={medicine.status}
+              onMarkTaken={() => markAsTaken(medicine.id)}
+            />
+          ))}
+
+        </section>
+
+      </main>
+
     </div>
   )
 }

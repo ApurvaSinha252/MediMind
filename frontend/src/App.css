@@ -1,21 +1,29 @@
 
+/* Main Dashboard */
+
 .dashboard {
   display: flex;
   min-height: 100vh;
-  background: #F3F5EF;
+  background: #E9EEE6;
   font-family: Arial, sans-serif;
-  color: #39483B;
+  color: #344638;
 }
+
+
+/* Sidebar */
 
 .sidebar {
   width: 230px;
-  background: #879F87;
+  min-height: 100vh;
+  background: #526B57;
   padding: 30px 20px;
-  color: white;
+  color: #FAFAF6;
 }
 
 .sidebar h2 {
   margin-bottom: 40px;
+  font-size: 26px;
+  letter-spacing: 0.5px;
 }
 
 .sidebar nav {
@@ -25,16 +33,20 @@
 }
 
 .sidebar a {
-  color: white;
+  color: #F1F4ED;
   text-decoration: none;
   padding: 12px;
   border-radius: 8px;
+  transition: background 0.2s ease;
 }
 
 .sidebar a.active,
 .sidebar a:hover {
-  background: #657D68;
+  background: #3C5142;
 }
+
+
+/* Main Content */
 
 .main-content {
   flex: 1;
@@ -45,10 +57,17 @@
   margin-bottom: 30px;
 }
 
+.main-content header h1 {
+  color: #344638;
+}
+
 .main-content header p {
-  color: #748075;
+  color: #687568;
   margin-top: 8px;
 }
+
+
+/* Statistics Section */
 
 .stats {
   display: flex;
@@ -57,59 +76,124 @@
 }
 
 .stat-card {
-  background: white;
+  background: #FAFAF6;
   padding: 25px;
-  border-radius: 12px;
+  border-radius: 14px;
   flex: 1;
-  border: 1px solid #E1E8DE;
+  border: 1px solid #D8E0D3;
+  box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
 }
 
 .stat-card h3 {
-  color: #748075;
+  color: #687568;
   font-size: 15px;
 }
 
 .stat-card h2 {
-  color: #657D68;
+  color: #286F68;
   margin: 15px 0;
+  font-size: 28px;
 }
 
 .stat-card p {
-  color: #929B91;
+  color: #879187;
   font-size: 13px;
 }
 
+
+/* Medicine Section */
+
 .medicines h2 {
   margin-bottom: 20px;
+  color: #344638;
 }
 
 .medicine-card {
-  background: white;
-  padding: 20px;
-  border: 1px solid #E1E8DE;
-  border-radius: 10px;
+  background: #FAFAF6;
+  padding: 22px;
+  border: 1px solid #D8E0D3;
+  border-radius: 12px;
   margin-bottom: 15px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
+}
+
+.medicine-card h3 {
+  color: #344638;
 }
 
 .medicine-card p {
-  color: #748075;
+  color: #687568;
   margin-top: 7px;
   font-size: 14px;
 }
 
+
+/* Medicine Status */
+
 .taken {
-  color: #426C4C;
-  background: #E2EEE1;
+  color: #286F68;
+  background: #D5E8E1;
   padding: 8px 14px;
   border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .pending {
-  color: #8B713C;
-  background: #F4EEDC;
+  color: #80672F;
+  background: #F2EBD7;
   padding: 8px 14px;
   border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+}
+
+/* Medicine Action Button */
+
+.medicine-card button {
+  background: #286F68;
+  color: white;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.medicine-card button:hover {
+  background: #3C5142;
 }
