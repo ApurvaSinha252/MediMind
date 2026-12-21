@@ -20,6 +20,10 @@ function App() {
 
   const [filter, setFilter] = useState("All")
 
+  const [history, setHistory] = useState([])
+
+  const [activePage, setActivePage] = useState("Dashboard")
+
   // Fetch medicines from MongoDB
   async function fetchMedicines() {
     try {
@@ -31,6 +35,10 @@ function App() {
 
       const data = await response.json()
       setMedicines(data)
+
+      setHistory(
+        data.filter((medicine) => medicine.status === "Taken")
+      )
 
     } catch (error) {
       console.log(error)
@@ -206,133 +214,127 @@ function App() {
   return (
     <div className="dashboard">
 
-      <Sidebar />
+      <Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+      />
 
       <main className="main-content">
 
-        <header>
-          <h1>Good Morning!</h1>
-          <p>Here's your medication overview for today.</p>
-        </header>
+        {activePage === "Dashboard" && (
+          <>
+            <header>
+              <h1>Good Morning!</h1>
+              <p>Here's your medication overview for today.</p>
+            </header>
 
-        <section className="stats">
+            <section className="stats">
+              <StatCard title="Total Medicines" value={total} description="Scheduled today" />
+              <StatCard title="Taken" value={taken} description="Completed today" />
+              <StatCard title="Pending" value={pending} description="Still remaining" />
+            </section>
 
-          <StatCard
-            title="Total Medicines"
-            value={total}
-            description="Scheduled today"
-          />
+            <section className="medicines">
+              <h2>Today's Medicines</h2>
 
-          <StatCard
-            title="Taken"
-            value={taken}
-            description="Completed today"
-          />
-
-          <StatCard
-            title="Pending"
-            value={pending}
-            description="Still remaining"
-          />
-
-        </section>
-
-        <section className="medicines">
-
-          <h2>Today's Medicines</h2>
-
-          <input
-            className="medicine-search"
-            type="text"
-            placeholder="Search medicines..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-
-          <div className="filter-buttons">
-            {["All", "Pending", "Taken"].map((item) => (
-              <button
-                key={item}
-                onClick={() => setFilter(item)}
-                className={filter === item ? "active-filter" : ""}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
-          <form onSubmit={editingId ? updateMedicine : addMedicine}
-            className="medicine-form">
-
-            <input
-              type="text"
-              placeholder="Medicine name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-
-            <input
-              type="text"
-              placeholder="Dosage"
-              value={dosage}
-              onChange={(e) => setDosage(e.target.value)}
-            />
-
-            <input
-              type="text"
-              placeholder="Schedule (e.g. After breakfast)"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-            />
-
-            <button type="submit">
-              {editingId ? "Update Medicine" : "Add Medicine"}
-            </button>
-
-            {editingId && (
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingId(null)
-                  setName("")
-                  setDosage("")
-                  setTime("")
-                }}
-              >
-                Cancel
-              </button>
-            )}
-
-          </form>
-
-          {loading ? (
-            <p>Loading medicines...</p>
-          ) : medicines.length === 0 ? (
-            <p>No medicines added yet.</p>
-          ) : (
-            filteredMedicines.map((medicine) => (
-              <MedicineCard
-                key={medicine._id}
-                name={medicine.name}
-                dosage={medicine.dosage}
-                time={medicine.time}
-                status={medicine.status}
-                onMarkTaken={() => markAsTaken(medicine._id)}
-                onDelete={() => deleteMedicine(medicine._id)}
-                onEdit={() => {
-                  setEditingId(medicine._id)
-                  setName(medicine.name)
-                  setDosage(medicine.dosage)
-                  setTime(medicine.time)
-                }}
+              <input
+                className="medicine-search"
+                type="text"
+                placeholder="Search medicines..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
-            ))
-          )}
 
-        </section>
+              <div className="filter-buttons">
+                {["All", "Pending", "Taken"].map((item) => (
+                  <button
+                    key={item}
+                    onClick={() => setFilter(item)}
+                    className={filter === item ? "active-filter" : ""}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+
+              <form
+                onSubmit={editingId ? updateMedicine : addMedicine}
+                className="medicine-form"
+              >
+                <input type="text" placeholder="Medicine name" value={name}
+                  onChange={(e) => setName(e.target.value)} />
+
+                <input type="text" placeholder="Dosage" value={dosage}
+                  onChange={(e) => setDosage(e.target.value)} />
+
+                <input type="text" placeholder="Schedule (e.g. After breakfast)" value={time}
+                  onChange={(e) => setTime(e.target.value)} />
+
+                <button type="submit">
+                  {editingId ? "Update Medicine" : "Add Medicine"}
+                </button>
+
+                {editingId && (
+                  <button type="button" onClick={() => {
+                    setEditingId(null)
+                    setName("")
+                    setDosage("")
+                    setTime("")
+                  }}>
+                    Cancel
+                  </button>
+                )}
+              </form>
+
+              {loading ? (
+                <p>Loading medicines...</p>
+              ) : medicines.length === 0 ? (
+                <p>No medicines added yet.</p>
+              ) : filteredMedicines.map((medicine) => (
+                <MedicineCard
+                  key={medicine._id}
+                  name={medicine.name}
+                  dosage={medicine.dosage}
+                  time={medicine.time}
+                  status={medicine.status}
+                  takenAt={medicine.takenAt}
+                  onMarkTaken={() => markAsTaken(medicine._id)}
+                  onDelete={() => deleteMedicine(medicine._id)}
+                  onEdit={() => {
+                    setEditingId(medicine._id)
+                    setName(medicine.name)
+                    setDosage(medicine.dosage)
+                    setTime(medicine.time)
+                  }}
+                />
+              ))}
+            </section>
+          </>
+        )}
+
+        {activePage === "History" && (
+          <section className="history">
+            <h1>Medicine History</h1>
+
+            {history.length === 0 ? (
+              <p>No completed medicines yet.</p>
+            ) : (
+              history.map((medicine) => (
+                <div className="history-card" key={medicine._id}>
+                  <h3>{medicine.name}</h3>
+                  <p>{medicine.dosage}</p>
+                  <p>
+                    Taken at: {medicine.takenAt
+                      ? new Date(medicine.takenAt).toLocaleString()
+                      : "Time unavailable"}
+                  </p>
+                </div>
+              ))
+            )}
+          </section>
+        )}
 
       </main>
-
     </div>
   )
 }

@@ -253,3 +253,55 @@
 .medicine-search:focus {
   border-color: #286F68;
 }
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 20px;
+}
+
+.filter-buttons button {
+  padding: 9px 18px;
+  border: 1px solid #D5E8E1;
+  border-radius: 8px;
+  background: #FAFAF6;
+  color: #3C5142;
+  cursor: pointer;
+}
+
+.filter-buttons button.active-filter {
+  background: #286F68;
+  color: white;
+  border-color: #286F68;
+}
+
+/* History Page */
+
+.history {
+  width: 100%;
+}
+
+.history h1 {
+  color: #3C5142;
+  margin-bottom: 25px;
+}
+
+.history-card {
+  background: #FAFAF6;
+  border: 1px solid #D5E8E1;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.history-card h3 {
+  color: #286F68;
+  margin-bottom: 8px;
+}
+
+.history-card p {
+  color: #526B57;
+  margin: 5px 0;
+  font-size: 14px;
+}

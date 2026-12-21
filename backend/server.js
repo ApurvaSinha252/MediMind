@@ -38,15 +38,28 @@ app.post('/api/medicines', async (req, res) => {
 // Update medicine
 app.put('/api/medicines/:id', async (req, res) => {
   try {
+    const updateData = { ...req.body }
+
+    if (updateData.status === "Taken") {
+      updateData.takenAt = new Date()
+    }
+
+    if (updateData.status === "Pending") {
+      updateData.takenAt = null
+    }
+
     const updatedMedicine = await Medicine.findByIdAndUpdate(
       req.params.id,
-      req.body,
-      {  returnDocument: 'after', runValidators: true  }
+      updateData,
+      { returnDocument: 'after', runValidators: true }
     )
+
     if (!updatedMedicine) {
       return res.status(404).json({ message: "Medicine not found" })
     }
+
     res.json(updatedMedicine)
+
   } catch (error) {
     res.status(400).json({ message: error.message })
   }

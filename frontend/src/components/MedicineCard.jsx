@@ -3,6 +3,7 @@ function MedicineCard({
   dosage,
   time,
   status,
+  takenAt,
   onMarkTaken,
   onDelete,
   onEdit
@@ -13,6 +14,11 @@ function MedicineCard({
         <h3>{name}</h3>
         <p>{dosage}</p>
         <p>{time}</p>
+        {status === "Taken" && takenAt && (
+          <p className="taken-time">
+            Taken at: {new Date(takenAt).toLocaleString()}
+          </p>
+        )}
       </div>
 
       <div className="medicine-actions">

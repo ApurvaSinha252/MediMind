@@ -1,14 +1,30 @@
-function Sidebar() {
+function Sidebar({ activePage, setActivePage }) {
+  const pages = [
+    "Dashboard",
+    "My Medicines",
+    "Reminders",
+    "History",
+    "Caregivers"
+  ]
+
   return (
     <aside className="sidebar">
       <h2>MediMind</h2>
 
       <nav>
-        <a href="#" className="active">Dashboard</a>
-        <a href="#">My Medicines</a>
-        <a href="#">Reminders</a>
-        <a href="#">History</a>
-        <a href="#">Caregivers</a>
+        {pages.map((page) => (
+          <a
+            key={page}
+            href="#"
+            className={activePage === page ? "active" : ""}
+            onClick={(e) => {
+              e.preventDefault()
+              setActivePage(page)
+            }}
+          >
+            {page}
+          </a>
+        ))}
       </nav>
     </aside>
   )

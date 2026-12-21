@@ -17,6 +17,10 @@ const medicineSchema = new mongoose.Schema({
     type: String,
     enum: ['Taken', 'Pending'],
     default: 'Pending'
+  },
+  takenAt: {
+  type: Date,
+  default: null
   }
 }, {
   timestamps: true
