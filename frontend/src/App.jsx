@@ -45,6 +45,12 @@ function App() {
     )
   }
 
+  function deleteMedicine(id) {
+  setMedicines(
+    medicines.filter((medicine) => medicine.id !== id)
+  )
+}
+
   function addMedicine(e) {
   e.preventDefault()
 
@@ -146,6 +152,7 @@ function App() {
               time={medicine.time}
               status={medicine.status}
               onMarkTaken={() => markAsTaken(medicine.id)}
+              onDelete={() => deleteMedicine(medicine.id)}
             />
           ))}
 

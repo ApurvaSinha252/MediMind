@@ -223,3 +223,17 @@
   border-radius: 8px;
   cursor: pointer;
 }
+
+.medicine-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.medicine-card .delete-button {
+  background: #A6534B;
+}
+
+.medicine-card .delete-button:hover {
+  background: #843D37;
+}

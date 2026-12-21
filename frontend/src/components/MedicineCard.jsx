@@ -1,4 +1,11 @@
-function MedicineCard({ name, dosage, time, status, onMarkTaken }) {
+function MedicineCard({
+  name,
+  dosage,
+  time,
+  status,
+  onMarkTaken,
+  onDelete
+}) {
   return (
     <div className="medicine-card">
       <div>
@@ -7,7 +14,7 @@ function MedicineCard({ name, dosage, time, status, onMarkTaken }) {
         <p>{time}</p>
       </div>
 
-      <div>
+      <div className="medicine-actions">
         {status === "Taken" ? (
           <span className="taken">Taken</span>
         ) : (
@@ -15,10 +22,13 @@ function MedicineCard({ name, dosage, time, status, onMarkTaken }) {
             Mark as Taken
           </button>
         )}
+
+        <button className="delete-button" onClick={onDelete}>
+          Delete
+        </button>
       </div>
     </div>
   )
 }
-
 
 export default MedicineCard
