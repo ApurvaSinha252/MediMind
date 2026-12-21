@@ -48,8 +48,26 @@ function App() {
     }
   }
 
+  async function fetchHistory() {
+    try {
+      const response = await fetch('http://localhost:5000/api/history')
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch history")
+      }
+
+      const data = await response.json()
+      setHistory(data)
+
+    } catch (error) {
+      console.log(error)
+      alert("Could not load history")
+    }
+  }
+
   useEffect(() => {
     fetchMedicines()
+    fetchHistory()
   }, [])
 
   // Mark medicine as taken
@@ -78,11 +96,46 @@ function App() {
         )
       )
 
+      await fetchHistory()
+
     } catch (error) {
       console.log(error)
       alert("Could not update medicine")
     }
   }
+
+
+async function markAsPending(id) {
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/medicines/${id}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status: "Pending" })
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error("Could not update medicine")
+    }
+
+    const updatedMedicine = await response.json()
+
+    setMedicines((prev) =>
+      prev.map((medicine) =>
+        medicine._id === id ? updatedMedicine : medicine
+      )
+    )
+
+  } catch (error) {
+    console.log(error)
+    alert("Could not change medicine status")
+  }
+}
+
 
   // Delete medicine
   async function deleteMedicine(id) {
@@ -306,6 +359,7 @@ function App() {
                     setDosage(medicine.dosage)
                     setTime(medicine.time)
                   }}
+                  onMarkPending={() => markAsPending(medicine._id)}
                 />
               ))}
             </section>
@@ -321,12 +375,10 @@ function App() {
             ) : (
               history.map((medicine) => (
                 <div className="history-card" key={medicine._id}>
-                  <h3>{medicine.name}</h3>
+                  <h3>{medicine.medicineName}</h3>
                   <p>{medicine.dosage}</p>
                   <p>
-                    Taken at: {medicine.takenAt
-                      ? new Date(medicine.takenAt).toLocaleString()
-                      : "Time unavailable"}
+                    Taken at: {new Date(medicine.takenAt).toLocaleString()}
                   </p>
                 </div>
               ))

@@ -5,6 +5,8 @@ require('dotenv').config()
 
 const Medicine = require('./models/Medicine')
 
+const MedicineLog = require('./models/MedicineLog')
+
 const app = express()
 
 app.use(cors())
@@ -42,6 +44,20 @@ app.put('/api/medicines/:id', async (req, res) => {
 
     if (updateData.status === "Taken") {
       updateData.takenAt = new Date()
+    }
+
+    const medicine = await Medicine.findById(req.params.id)
+
+    if (!medicine) {
+    return res.status(404).json({ message: "Medicine not found" })
+    }
+
+    if (updateData.status === "Taken" && medicine.status !== "Taken") {
+    await MedicineLog.create({
+        medicineId: medicine._id,
+        medicineName: medicine.name,
+        dosage: medicine.dosage
+    })
     }
 
     if (updateData.status === "Pending") {
@@ -83,6 +99,16 @@ app.get('/', (req, res) => {
 })
 
 const PORT = process.env.PORT || 5000
+
+// Get medicine history
+app.get('/api/history', async (req, res) => {
+  try {
+    const history = await MedicineLog.find().sort({ takenAt: -1 })
+    res.json(history)
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+})
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`)
