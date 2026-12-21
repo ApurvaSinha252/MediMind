@@ -1,4 +1,5 @@
-import { useState } from 'react'
+
+import { useState, useEffect } from 'react'
 import './App.css'
 
 import Sidebar from './components/Sidebar'
@@ -6,73 +7,134 @@ import StatCard from './components/StatCard'
 import MedicineCard from './components/MedicineCard'
 
 function App() {
-
-  const [medicines, setMedicines] = useState([
-    {
-      id: 1,
-      name: "Medicine A",
-      dosage: "As prescribed",
-      time: "After breakfast",
-      status: "Taken"
-    },
-    {
-      id: 2,
-      name: "Medicine B",
-      dosage: "As prescribed",
-      time: "After lunch",
-      status: "Pending"
-    },
-    {
-      id: 3,
-      name: "Medicine C",
-      dosage: "As prescribed",
-      time: "After dinner",
-      status: "Pending"
-    }
-  ])
+  const [medicines, setMedicines] = useState([])
+  const [loading, setLoading] = useState(true)
 
   const [name, setName] = useState("")
   const [dosage, setDosage] = useState("")
   const [time, setTime] = useState("")
 
-  function markAsTaken(id) {
-    setMedicines(
-      medicines.map((medicine) =>
-        medicine.id === id
-          ? { ...medicine, status: "Taken" }
-          : medicine
+  // Fetch medicines from MongoDB
+  async function fetchMedicines() {
+    try {
+      const response = await fetch('http://localhost:5000/api/medicines')
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch medicines")
+      }
+
+      const data = await response.json()
+      setMedicines(data)
+
+    } catch (error) {
+      console.log(error)
+      alert("Could not load medicines")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchMedicines()
+  }, [])
+
+  // Mark medicine as taken
+  async function markAsTaken(id) {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/medicines/${id}`,
+        {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ status: "Taken" })
+        }
       )
-    )
+
+      if (!response.ok) {
+        throw new Error("Could not update medicine")
+      }
+
+      const updatedMedicine = await response.json()
+
+      setMedicines((prev) =>
+        prev.map((medicine) =>
+          medicine._id === id ? updatedMedicine : medicine
+        )
+      )
+
+    } catch (error) {
+      console.log(error)
+      alert("Could not update medicine")
+    }
   }
 
-  function deleteMedicine(id) {
-  setMedicines(
-    medicines.filter((medicine) => medicine.id !== id)
-  )
-}
+  // Delete medicine
+  async function deleteMedicine(id) {
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/medicines/${id}`,
+        { method: 'DELETE' }
+      )
 
-  function addMedicine(e) {
-  e.preventDefault()
+      if (!response.ok) {
+        throw new Error("Could not delete medicine")
+      }
 
-  if (!name || !dosage || !time) {
-    alert("Please fill all fields")
-    return
+      setMedicines((prev) =>
+        prev.filter((medicine) => medicine._id !== id)
+      )
+
+    } catch (error) {
+      console.log(error)
+      alert("Could not delete medicine")
+    }
   }
 
-  const newMedicine = {
-    id: Date.now(),
-    name: name,
-    dosage: dosage,
-    time: time,
-    status: "Pending"
+  // Add medicine
+  async function addMedicine(e) {
+    e.preventDefault()
+
+    if (!name.trim() || !dosage.trim() || !time.trim()) {
+      alert("Please fill all fields")
+      return
+    }
+
+    try {
+      const response = await fetch(
+        'http://localhost:5000/api/medicines',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            dosage,
+            time,
+            status: "Pending"
+          })
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error("Failed to add medicine")
+      }
+
+      const newMedicine = await response.json()
+
+      setMedicines((prev) => [...prev, newMedicine])
+
+      setName("")
+      setDosage("")
+      setTime("")
+
+    } catch (error) {
+      console.log(error)
+      alert("Could not add medicine")
+    }
   }
-
-  setMedicines([...medicines, newMedicine])
-
-  setName("")
-  setDosage("")
-  setTime("")
-}
 
   const total = medicines.length
 
@@ -119,7 +181,9 @@ function App() {
         <section className="medicines">
 
           <h2>Today's Medicines</h2>
+
           <form onSubmit={addMedicine} className="medicine-form">
+
             <input
               type="text"
               placeholder="Medicine name"
@@ -142,19 +206,26 @@ function App() {
             />
 
             <button type="submit">Add Medicine</button>
+
           </form>
 
-          {medicines.map((medicine) => (
-            <MedicineCard
-              key={medicine.id}
-              name={medicine.name}
-              dosage={medicine.dosage}
-              time={medicine.time}
-              status={medicine.status}
-              onMarkTaken={() => markAsTaken(medicine.id)}
-              onDelete={() => deleteMedicine(medicine.id)}
-            />
-          ))}
+          {loading ? (
+            <p>Loading medicines...</p>
+          ) : medicines.length === 0 ? (
+            <p>No medicines added yet.</p>
+          ) : (
+            medicines.map((medicine) => (
+              <MedicineCard
+                key={medicine._id}
+                name={medicine.name}
+                dosage={medicine.dosage}
+                time={medicine.time}
+                status={medicine.status}
+                onMarkTaken={() => markAsTaken(medicine._id)}
+                onDelete={() => deleteMedicine(medicine._id)}
+              />
+            ))
+          )}
 
         </section>
 

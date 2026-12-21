@@ -41,7 +41,7 @@ app.put('/api/medicines/:id', async (req, res) => {
     const updatedMedicine = await Medicine.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true, runValidators: true }
+      {  returnDocument: 'after', runValidators: true  }
     )
     if (!updatedMedicine) {
       return res.status(404).json({ message: "Medicine not found" })
