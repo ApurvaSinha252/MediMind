@@ -2,6 +2,7 @@ function Sidebar({ activePage, setActivePage }) {
   const pages = [
     "Dashboard",
     "My Medicines",
+    "Add Medicine",
     "Reminders",
     "History",
     "Caregivers"

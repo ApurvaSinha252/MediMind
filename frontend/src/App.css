@@ -1,4 +1,3 @@
-
 /* Main Dashboard */
 
 .dashboard {
@@ -9,11 +8,11 @@
   color: #344638;
 }
 
-
 /* Sidebar */
 
 .sidebar {
   width: 230px;
+  min-width: 230px;
   min-height: 100vh;
   background: #526B57;
   padding: 30px 20px;
@@ -45,11 +44,11 @@
   background: #3C5142;
 }
 
-
 /* Main Content */
 
 .main-content {
   flex: 1;
+  min-width: 0;
   padding: 40px;
 }
 
@@ -66,8 +65,7 @@
   margin-top: 8px;
 }
 
-
-/* Statistics Section */
+/* Statistics */
 
 .stats {
   display: flex;
@@ -100,7 +98,6 @@
   font-size: 13px;
 }
 
-
 /* Medicine Section */
 
 .medicines h2 {
@@ -117,6 +114,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 15px;
   box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
 }
 
@@ -129,7 +127,6 @@
   margin-top: 7px;
   font-size: 14px;
 }
-
 
 /* Medicine Status */
 
@@ -151,38 +148,134 @@
   font-weight: 600;
 }
 
+/* Medicine Form */
 
-/* Responsive Layout */
-
-@media (max-width: 768px) {
-  .dashboard {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    min-height: auto;
-  }
-
-  .sidebar h2 {
-    margin-bottom: 20px;
-  }
-
-  .sidebar nav {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .main-content {
-    padding: 20px;
-  }
-
-  .stats {
-    flex-direction: column;
-  }
+.medicine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin: 20px 0 30px;
+  padding: 24px;
+  background: #FAFAF6;
+  border: 1px solid #D8E0D3;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
 }
 
-/* Medicine Action Button */
+.medicine-form h2 {
+  margin: 0 0 5px;
+  color: #344638;
+}
+
+.medicine-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526B57;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.medicine-form input,
+.medicine-form select,
+.medicine-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #D8E0D3;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #344638;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.medicine-form input:focus,
+.medicine-form select:focus,
+.medicine-form textarea:focus {
+  border-color: #286F68;
+  box-shadow: 0 0 0 2px rgba(40, 111, 104, 0.1);
+}
+
+.medicine-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.form-times {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.time-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.time-input-row input {
+  flex: 1;
+}
+
+.form-button,
+.medicine-form button {
+  background: #286F68;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.form-button:hover,
+.medicine-form button:hover {
+  background: #3C5142;
+}
+
+.medicine-form .remove-time-button {
+  background: #A6534B;
+  padding: 10px 14px;
+}
+
+.medicine-form .remove-time-button:hover {
+  background: #843D37;
+}
+
+.form-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.form-checkboxes label {
+  flex-direction: row;
+  align-items: center;
+  font-weight: normal;
+}
+
+.form-checkboxes input {
+  width: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Medicine Buttons */
 
 .medicine-card button {
   background: #286F68;
@@ -198,36 +291,11 @@
   background: #3C5142;
 }
 
-.medicine-form {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
-}
-
-.medicine-form input {
-  padding: 12px;
-  border: 1px solid #D8E0D3;
-  border-radius: 8px;
-  background: #FAFAF6;
-  flex: 1;
-  min-width: 150px;
-  outline-color: #286F68;
-}
-
-.medicine-form button {
-  background: #286F68;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
 .medicine-actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .medicine-card .delete-button {
@@ -237,6 +305,8 @@
 .medicine-card .delete-button:hover {
   background: #843D37;
 }
+
+/* Search and Filters */
 
 .medicine-search {
   width: 100%;
@@ -248,6 +318,7 @@
   background-color: #FAFAF6;
   font-size: 15px;
   outline: none;
+  box-sizing: border-box;
 }
 
 .medicine-search:focus {
@@ -258,6 +329,7 @@
   display: flex;
   gap: 10px;
   margin: 10px 0 20px;
+  flex-wrap: wrap;
 }
 
 .filter-buttons button {
@@ -304,4 +376,303 @@
   color: #526B57;
   margin: 5px 0;
   font-size: 14px;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+  .main-content {
+    padding: 25px;
+  }
+
+  .stats {
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: auto;
+    min-width: 0;
+    min-height: auto;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .medicine-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Dashboard Layout */
+
+.dashboard-header {
+  margin-bottom: 28px;
+}
+
+.dashboard-header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.dashboard-header p {
+  color: #687568;
+  font-size: 15px;
+}
+
+/* Dashboard Medicines */
+
+.dashboard-medicines {
+  margin-top: 35px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  color: #344638;
+  margin-bottom: 7px;
+}
+
+.section-heading p {
+  color: #687568;
+  font-size: 14px;
+}
+
+.dashboard-medicine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-medicine-list .medicine-card {
+  margin-bottom: 0;
+  padding: 24px;
+}
+
+.empty-state {
+  background: #FAFAF6;
+  border: 1px solid #D8E0D3;
+  border-radius: 14px;
+  padding: 35px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  color: #344638;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #687568;
+  margin-bottom: 20px;
+}
+
+.view-all-button {
+  display: block;
+  margin: 22px auto 0;
+  padding: 11px 20px;
+  background: transparent;
+  border: 1px solid #286F68;
+  color: #286F68;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.view-all-button:hover {
+  background: #D5E8E1;
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Individual Dose Cards */
+
+.dashboard-medicine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dose-card {
+  background: #FAFAF6;
+  border: 1px solid #D8E0D3;
+  border-radius: 14px;
+  padding: 22px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
+}
+
+.dose-info h3 {
+  color: #344638;
+  margin-bottom: 8px;
+}
+
+.dose-info p {
+  color: #687568;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.dose-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dose-actions button {
+  background: #286F68;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dose-actions button:hover {
+  background: #3C5142;
+}
+
+.dose-status {
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dose-status.taken {
+  color: #286F68;
+  background: #D5E8E1;
+}
+
+.dose-status.pending {
+  color: #80672F;
+  background: #F2EBD7;
+}
+
+.dose-status.missed {
+  color: #A6534B;
+  background: #F5E1DD;
+}
+
+@media (max-width: 650px) {
+  .dose-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.missed-summary {
+  color: #A6534B;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.dose-card {
+  background: #FAFAF6;
+  border: 1px solid #D8E0D3;
+  border-radius: 14px;
+  padding: 22px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 3px 10px rgba(52, 70, 56, 0.04);
+}
+
+.dose-info h3 {
+  color: #344638;
+  margin-bottom: 8px;
+}
+
+.dose-info p {
+  color: #687568;
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.dose-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dose-actions button {
+  background: #286F68;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dose-status {
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dose-status.taken {
+  color: #286F68;
+  background: #D5E8E1;
+}
+
+.dose-status.pending {
+  color: #80672F;
+  background: #F2EBD7;
+}
+
+.dose-status.missed {
+  color: #A6534B;
+  background: #F5E1DD;
+}
+
+@media (max-width: 650px) {
+  .dose-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

@@ -9,9 +9,43 @@ const medicineSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  time: {
+  scheduleType: {
     type: String,
-    required: true
+    enum: ['Daily', 'Weekly', 'Interval', 'Specific Dates', 'As Needed'],
+    required: true,
+    default: 'Daily'
+  },
+  startDate: {
+    type: String,
+    default: null
+  },
+  endDate: {
+    type: String,
+    default: null
+  },
+  times: [{
+    type: String
+  }],
+  scheduledDays: [{
+    type: Number,
+    min: 0,
+    max: 6
+  }],
+  intervalDays: {
+    type: Number,
+    min: 1,
+    default: null
+  },
+  scheduledDates: [{
+    type: String
+  }],
+  instructions: {
+    type: String,
+    default: ''
+  },
+  isActive: {
+    type: Boolean,
+    default: true
   },
   status: {
     type: String,
@@ -19,8 +53,8 @@ const medicineSchema = new mongoose.Schema({
     default: 'Pending'
   },
   takenAt: {
-  type: Date,
-  default: null
+    type: Date,
+    default: null
   }
 }, {
   timestamps: true
