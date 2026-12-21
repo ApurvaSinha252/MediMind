@@ -237,3 +237,19 @@
 .medicine-card .delete-button:hover {
   background: #843D37;
 }
+
+.medicine-search {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 15px;
+  margin: 15px 0;
+  border: 1px solid #D5E8E1;
+  border-radius: 8px;
+  background-color: #FAFAF6;
+  font-size: 15px;
+  outline: none;
+}
+
+.medicine-search:focus {
+  border-color: #286F68;
+}

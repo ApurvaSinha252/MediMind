@@ -14,6 +14,12 @@ function App() {
   const [dosage, setDosage] = useState("")
   const [time, setTime] = useState("")
 
+  const [editingId, setEditingId] = useState(null)
+
+  const [search, setSearch] = useState("")
+
+  const [filter, setFilter] = useState("All")
+
   // Fetch medicines from MongoDB
   async function fetchMedicines() {
     try {
@@ -136,6 +142,48 @@ function App() {
     }
   }
 
+  async function updateMedicine(e) {
+  e.preventDefault()
+
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/medicines/${editingId}`,
+      {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          dosage,
+          time
+        })
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error("Failed to update medicine")
+    }
+
+    const updatedMedicine = await response.json()
+
+    setMedicines((prev) =>
+      prev.map((medicine) =>
+        medicine._id === editingId ? updatedMedicine : medicine
+      )
+    )
+
+    setEditingId(null)
+    setName("")
+    setDosage("")
+    setTime("")
+
+  } catch (error) {
+    console.log(error)
+    alert("Could not update medicine")
+  }
+}
+
   const total = medicines.length
 
   const taken = medicines.filter(
@@ -143,6 +191,17 @@ function App() {
   ).length
 
   const pending = total - taken
+  
+  const filteredMedicines = medicines.filter((medicine) => {
+    const matchesSearch = medicine.name
+      .toLowerCase()
+      .includes(search.toLowerCase())
+
+    const matchesFilter =
+      filter === "All" || medicine.status === filter
+
+    return matchesSearch && matchesFilter
+  })
 
   return (
     <div className="dashboard">
@@ -182,7 +241,28 @@ function App() {
 
           <h2>Today's Medicines</h2>
 
-          <form onSubmit={addMedicine} className="medicine-form">
+          <input
+            className="medicine-search"
+            type="text"
+            placeholder="Search medicines..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+
+          <div className="filter-buttons">
+            {["All", "Pending", "Taken"].map((item) => (
+              <button
+                key={item}
+                onClick={() => setFilter(item)}
+                className={filter === item ? "active-filter" : ""}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+
+          <form onSubmit={editingId ? updateMedicine : addMedicine}
+            className="medicine-form">
 
             <input
               type="text"
@@ -205,7 +285,23 @@ function App() {
               onChange={(e) => setTime(e.target.value)}
             />
 
-            <button type="submit">Add Medicine</button>
+            <button type="submit">
+              {editingId ? "Update Medicine" : "Add Medicine"}
+            </button>
+
+            {editingId && (
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingId(null)
+                  setName("")
+                  setDosage("")
+                  setTime("")
+                }}
+              >
+                Cancel
+              </button>
+            )}
 
           </form>
 
@@ -214,7 +310,7 @@ function App() {
           ) : medicines.length === 0 ? (
             <p>No medicines added yet.</p>
           ) : (
-            medicines.map((medicine) => (
+            filteredMedicines.map((medicine) => (
               <MedicineCard
                 key={medicine._id}
                 name={medicine.name}
@@ -223,6 +319,12 @@ function App() {
                 status={medicine.status}
                 onMarkTaken={() => markAsTaken(medicine._id)}
                 onDelete={() => deleteMedicine(medicine._id)}
+                onEdit={() => {
+                  setEditingId(medicine._id)
+                  setName(medicine.name)
+                  setDosage(medicine.dosage)
+                  setTime(medicine.time)
+                }}
               />
             ))
           )}

@@ -4,7 +4,8 @@ function MedicineCard({
   time,
   status,
   onMarkTaken,
-  onDelete
+  onDelete,
+  onEdit
 }) {
   return (
     <div className="medicine-card">
@@ -22,6 +23,8 @@ function MedicineCard({
             Mark as Taken
           </button>
         )}
+
+        <button onClick={onEdit}>Edit</button>
 
         <button className="delete-button" onClick={onDelete}>
           Delete
