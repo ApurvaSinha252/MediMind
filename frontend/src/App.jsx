@@ -40,7 +40,7 @@ function App() {
 
   async function fetchMedicines() {
     try {
-      const response = await fetch('http://localhost:5000/api/medicines')
+      const response = await fetch('https://medimind-backend-gc4h.onrender.com/api/medicines')
       if (!response.ok) throw new Error('Could not load medicines')
 
       setMedicines(await response.json())
@@ -55,7 +55,7 @@ function App() {
   async function fetchTodayRecords() {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/records?date=${getTodayDate()}`
+        `https://medimind-backend-gc4h.onrender.com/api/records?date=${getTodayDate()}`
       )
 
       if (!response.ok) throw new Error("Could not load today's doses")
@@ -69,7 +69,7 @@ function App() {
   async function fetchHistory() {
     try {
       const response = await fetch(
-        'http://localhost:5000/api/records/history'
+        'https://medimind-backend-gc4h.onrender.com/api/records/history'
       )
 
       if (!response.ok) throw new Error('Could not load history')
@@ -208,8 +208,8 @@ function App() {
 
     try {
       const url = editingId
-        ? `http://localhost:5000/api/medicines/${editingId}`
-        : 'http://localhost:5000/api/medicines'
+        ? `https://medimind-backend-gc4h.onrender.com/api/medicines/${editingId}`
+        : 'https://medimind-backend-gc4h.onrender.com/api/medicines'
 
       const response = await fetch(url, {
         method: editingId ? 'PUT' : 'POST',
@@ -257,7 +257,7 @@ function App() {
   async function updateDose(recordId, status) {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/records/${recordId}`,
+        `https://medimind-backend-gc4h.onrender.com/api/records/${recordId}`,
         {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -287,7 +287,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/medicines/${id}`,
+        `https://medimind-backend-gc4h.onrender.com/api/medicines/${id}`,
         { method: 'DELETE' }
       )
 
